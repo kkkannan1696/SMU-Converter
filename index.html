@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMU 2024 Presentation Template Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ cache_bust }}">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 SMU 2024 Presentation Template Converter</h1>
+            <p class="subtitle">Transform your presentations to match the SMU 2024 template format</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📁</div>
+                    <h2>Drop your PowerPoint files here</h2>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" multiple accept=".pptx,.ppt" style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Select Files
+                    </button>
+                </div>
+                
+                <div class="file-list" id="fileList" style="display: none;">
+                    <h3>Selected Files</h3>
+                    <ul id="fileListItems"></ul>
+                    <div class="button-group">
+                        <button class="btn btn-success" id="convertBtn">Convert to SMU Template</button>
+                        <button class="btn btn-secondary" id="clearBtn">Clear All</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <h3>Converting Presentations...</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Processing files...</p>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h3>✅ Conversion Complete!</h3>
+                <div class="results-info">
+                    <p><strong>Successfully converted:</strong> <span id="convertedCount">0</span> file(s)</p>
+                </div>
+                
+                <div class="converted-files" id="convertedFiles"></div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" id="downloadAllBtn">Download All as ZIP</button>
+                    <button class="btn btn-secondary" id="newConversionBtn">Convert More Files</button>
+                </div>
+                
+                <div class="error-list" id="errorList" style="display: none;">
+                    <h4>⚠️ Errors</h4>
+                    <ul id="errorItems"></ul>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <h3>ℹ️ How It Works</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-number">1</div>
+                        <h4>Upload</h4>
+                        <p>Select one or more PowerPoint presentations (.pptx or .ppt files)</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-number">2</div>
+                        <h4>Convert</h4>
+                        <p>The tool extracts content and applies the SMU 2024 template styling</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-number">3</div>
+                        <h4>Download</h4>
+                        <p>Download individual files or all converted presentations as a ZIP</p>
+                    </div>
+                </div>
+                
+                <div class="features">
+                    <h4>✨ Features</h4>
+                    <ul>
+                        <li>Preserves all text content and formatting</li>
+                        <li>Maintains images and their positions</li>
+                        <li>Keeps tables and charts intact</li>
+                        <li>Applies SMU 2024 color scheme and fonts</li>
+                        <li>Batch conversion support</li>
+                        <li>No file size limits (up to 100MB per file)</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>SMU 2024 Template Converter | Created with ❤️ by NinjaTech AI</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}?v={{ cache_bust }}"></script>
+</body>
+</html>
